@@ -1,4 +1,4 @@
-import { Plugin } from "vite";
+import type { Plugin } from "vite";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { VirtualModule } from "./virtual-module.js";
@@ -39,12 +39,14 @@ export function hmr(): Plugin[] {
       async load(id) {
         if (!virtualHmrRuntime.is(id)) return;
 
-        let reactRefreshDir = path.dirname(
-          import.meta.resolve("react-refresh/package.json").replace("file://", "")
+        const reactRefreshDir = path.dirname(
+          import.meta
+            .resolve("react-refresh/package.json")
+            .replace("file://", ""),
         );
-        let reactRefreshRuntimePath = path.join(
+        const reactRefreshRuntimePath = path.join(
           reactRefreshDir,
-          "cjs/react-refresh-runtime.development.js"
+          "cjs/react-refresh-runtime.development.js",
         );
 
         return [
